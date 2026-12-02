@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ru" data-type="place" data-radius="sharp" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>«Пёс и булка»: хот-доги на гриле с собой и на месте</title>
+<meta name="description" content="Хот-дог-бар с грилем: классический хот-дог за 290 ₽, соусы к картошке фри и заказы на компанию от 10 штук. Открыты каждый день с 10:00 до 23:00.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="«Пёс и булка»: хот-доги на гриле">
+<meta property="og:description" content="Классический хот-дог за 290 ₽ и заказы на компанию от 10 штук.">
+<meta property="og:image" content="img/classic.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8f5ef">
+<!-- <link rel="canonical" href="https://[домен клиента]/"> — когда будет домен -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+
+<!-- видео Hero начинает качаться сразу, ещё до разбора остальной страницы -->
+<link rel="preload" href="hot-dog.mp4" as="fetch" type="video/mp4" crossorigin>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #f8f5ef; --p-surface: #ede7dc; --p-ink: #1f1b18; --p-muted: #645c54;
+  --p-accent: #b8381f; --p-accent-ink: #ffffff; --p-action: #b8381f; --p-action-ink: #ffffff;
+  --p-inv-bg: #1f1b18; --p-inv-surface: #2b2724; --p-inv-ink: #f8f5ef; --p-inv-muted: #b0a89f;
+  --p-inv-accent: #f8f5ef; --p-inv-accent-ink: #1f1b18; --p-inv-action: #f8f5ef; --p-inv-action-ink: #1f1b18;
+  --font-display: "Onest", system-ui, sans-serif;
+  --font-text: "Onest", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.025em;
+  --r-lg: 0; --r-md: 0; --r-sm: 2px; --r-btn: 2px;
+  /* сколько экранов прокрутки уходит на всё видео Hero */
+  --scrub-length: 400svh;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+
+<!-- page CSS -->
+<style>
+/* ---------- HERO: фоновое видео со Scroll Scrub (видео клиента, hot-dog.mp4) ---------- */
+main > section#hero { height: var(--scrub-length); min-height: 0; padding: 0; display: block; }
+.vhero__stage { position: sticky; top: 0; height: 100vh; height: 100svh; width: 100%; overflow: hidden; background: #e2742a; }
+.vhero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.vhero__box {
+  position: absolute; left: max(var(--gut), (100% - var(--container)) / 2); bottom: var(--s-8);
+  max-width: 560px; color: #fff;
+  /* белый текст без подложки; лёгкая тень, чтобы буквы читались на светлой булке */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 2px 16px rgba(0, 0, 0, .25);
+  transition: opacity .45s ease, transform .45s ease;
+}
+/* текст уходит, пока хот-дог разлетается, и возвращается, когда он собран */
+.vhero__box.is-away { opacity: 0; transform: translateY(16px); pointer-events: none; }
+.vhero__box h1, .vhero__box .hero__lead, .vhero__hint { color: #fff; font-weight: 500; }
+.vhero__box .btn { text-shadow: none; }
+
+/* подписи ингредиентов во время «разлёта» */
+.vhero__labels { position: absolute; inset: 0; pointer-events: none; }
+.ing { position: absolute; left: 0; top: 0; }
+.ing__dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 3px rgba(31,27,24,.25); transform: scale(0); transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.ing__line { position: absolute; height: 1.5px; margin-top: -.75px; background: #fff; transform: scaleX(0); transition: transform .4s cubic-bezier(.2,.7,.2,1) .08s; }
+.ing__line--r { transform-origin: left; } .ing__line--l { transform-origin: right; }
+.ing__box { position: absolute; padding: 0 6px; color: #fff;
+  font: 500 17px/22px var(--font-text); white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.35), 0 2px 12px rgba(0,0,0,.25);
+  opacity: 0; transform: translateY(6px); transition: opacity .35s ease .16s, transform .35s ease .16s; }
+.ing.is-on .ing__dot { transform: scale(1); }
+.ing.is-on .ing__line { transform: scaleX(1); }
+.ing.is-on .ing__box { opacity: 1; transform: none; }
+@media (max-width: 639px) { .ing__box { font-size: 14px; padding: 0 2px; } }
+@media (prefers-reduced-motion: reduce) { .ing__dot, .ing__line, .ing__box, .vhero__box { transition: none; } }
+.vhero__box h1 { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.02; letter-spacing: var(--display-tracking); }
+.vhero__box .hero__lead { margin-top: var(--s-4); font-size: var(--t-lead); max-width: 34ch; }
+.vhero__box .btn-row { margin-top: var(--s-6); }
+.vhero__hint { margin-top: var(--s-4); font-size: var(--t-small); color: var(--muted); display: flex; align-items: center; gap: var(--s-2); }
+.vhero__hint svg { animation: hint-bob 1.6s ease-in-out infinite; }
+@keyframes hint-bob { 50% { transform: translateY(3px); } }
+.vhero__progress { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--p-accent); transform-origin: left; transform: scaleX(0); }
+.vhero__loader { position: absolute; right: max(var(--gut), (100% - var(--container)) / 2); top: calc(var(--nav) + var(--s-5));
+  padding: var(--s-2) var(--s-3); background: var(--bg); color: var(--ink); font-size: var(--t-label); transition: opacity .4s; }
+.vhero__loader.is-done { opacity: 0; }
+/* вход Hero: коробка с текстом поднимается один раз при загрузке */
+html.m-enter:not([data-motion="off"]) .vhero__box { animation: vhero-in .8s cubic-bezier(.2,.7,.2,1) .15s both; }
+@keyframes vhero-in { from { opacity: 0; transform: translateY(28px); } }
+@media (max-width: 639px) {
+  .vhero__box { left: var(--gut); right: var(--gut); bottom: var(--s-5); padding: var(--s-5); max-width: none; }
+  .vhero__box h1 { font-size: 32px; }
+  .vhero__box .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .vhero__hint svg { animation: none; } }
+
+/* ---------- Часы ---------- */
+#visit .pl-photo { --pl-head: 0px; }
+
+/* ---------- Меню: tall-small ---------- */
+#menu .menu-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); margin-top: var(--s-7); }
+#menu .menu-pics { display: grid; grid-template-columns: 3fr 2fr; gap: var(--s-5); align-items: end; }
+#menu .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-body); }
+#menu .rows__value { font-variant-numeric: tabular-nums; }
+@media (max-width: 1023px) {
+  #menu .menu-groups { grid-template-columns: minmax(0, 1fr); }
+  #menu .menu-pics { margin-top: var(--s-6); }
+}
+@media (min-width: 640px) and (max-width: 1023px) { #menu { --h: 2; } #menu .menu-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { #menu { --hm: 2; } }
+
+/* ---------- Кухня: strip из четырёх деталей ---------- */
+#kitchen .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); margin-top: var(--s-7); }
+#kitchen .strip figure { margin: 0; overflow: hidden; aspect-ratio: 1; }
+#kitchen .strip img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+#kitchen .strip figure:hover img { transform: scale(1.03); }
+#kitchen .kitchen__text { max-width: 62ch; font-size: var(--t-lead); }
+@media (max-width: 1023px) { #kitchen .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 640px) and (max-width: 1023px) { #kitchen .strip { max-width: 620px; } }
+@media (max-width: 639px) { #kitchen .strip { gap: var(--s-3); } }
+
+/* ---------- Заказ ---------- */
+#order .order__form { background: var(--p-surface); padding: var(--s-7); align-content: start; }
+#order .field input { font-size: 16px; }
+@media (max-width: 1023px) { #order .order__form { padding: var(--s-5); margin-top: var(--s-5); } }
+@media (min-width: 640px) and (max-width: 1023px) { #order { --h: 2; } }
+@media (max-width: 639px) { #order { --hm: 2; } }
+
+/* ---------- Финал на цвете бренда ---------- */
+footer.closing.ground-brand .closing__links a { color: inherit; }
+footer.closing > .wrap > * { min-width: 0; }
+.close__word { max-width: 100%; }
+@media (max-width: 639px) { .close__word { white-space: normal; font-size: clamp(48px, 15vw, 72px); line-height: .95; } }
+</style>
+</head>
+<body>
+<!-- type: place (хот-дог-бар)
+     deal: hero — видео клиента со Scroll Scrub (вместо place hero), nav nav-cards, footer footer-visit, rhythm colour-band,
+     buttons block, mark ring, offer tall-small, place strip, type moment name (close-word), palette chalk-tomato, type onest
+     moments: photo-chapters (#how), word-highlight (#promise) -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">К содержанию</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Пёс и булка</a>
+    <nav class="nav__links" aria-label="Главное">
+      <div class="nav__item">
+        <a class="nav__link" href="#menu">Меню <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="#menu">
+              <div class="panel"><img class="frame__img" src="img/classic.jpg" alt="Классический хот-дог с горчицей и жареным луком" loading="lazy"></div>
+              <span class="t-card">Хот-доги</span>
+              <span class="t-small muted">От 290 ₽</span>
+            </a>
+            <a class="menu-card span-4" href="#menu">
+              <div class="panel"><img class="frame__img" src="img/sauces.jpg" alt="Картофель фри с тремя соусами" loading="lazy"></div>
+              <span class="t-card">Фри и соусы</span>
+              <span class="t-small muted">От 49 ₽</span>
+            </a>
+            <a class="menu-card span-4" href="#order">
+              <div class="panel"><img class="frame__img" src="img/assembly.jpg" alt="Хот-дог с халапеньо, красным луком и горчицей" loading="lazy"></div>
+              <span class="t-card">На компанию</span>
+              <span class="t-small muted">От 10 штук</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#how">Как готовим</a></div>
+      <div class="nav__item"><a class="nav__link" href="#kitchen">Кухня</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Часы</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#order">Заказать хот-доги</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Меню">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO: видео клиента (hot-dog.mp4) на всю секцию, без звука и без автозапуска; кадры двигает прокрутка -->
+  <section class="vhero" id="hero" aria-labelledby="hero-h">
+    <div class="vhero__stage">
+      <video class="vhero__video" id="heroVideo" muted playsinline preload="auto"
+             disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+      <p class="vhero__loader" id="heroLoader" aria-hidden="true">Загружаем видео…</p>
+      <div class="vhero__labels" id="heroLabels" aria-hidden="true"></div>
+      <ul class="sr-only" aria-label="Состав классического хот-дога">
+        <li>Петрушка</li><li>Жареный лук</li><li>Красный лук</li><li>Помидоры</li><li>Халапеньо</li>
+        <li>Горчица</li><li>Кетчуп</li><li>Сосиска на гриле</li><li>Булка бриошь</li>
+      </ul>
+      <div class="vhero__box" id="heroBox">
+        <h1 id="hero-h">Хот-доги на гриле с собой и на месте</h1>
+        <p class="hero__lead">Классический хот-дог — <span data-assumed>290 ₽</span>. Открыты каждый день с <span data-assumed>10:00 до 23:00</span>.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#order">Заказать хот-доги<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+        <p class="vhero__hint"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v8M2.5 6 6 9.5 9.5 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Листайте, чтобы собрать хот-дог</p>
+      </div>
+      <div class="vhero__progress" id="heroProgress"></div>
+    </div>
+  </section>
+
+  <!-- ЧАСЫ: экран 2 -->
+  <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
+    <div class="wrap grid grid--top">
+      <div class="visit visit--card span-6">
+        <div class="visit__head"><h2 id="visit-h">Часы работы</h2></div>
+        <div class="visit__cols">
+          <div class="visit__col stack-4">
+            <p class="t-label">Каждый день</p>
+            <dl class="hours" data-tz="Europe/Moscow" data-assumed>
+              <dt data-days="mon-thu">Пн — чт</dt><dd>10:00 — 23:00</dd>
+              <dt data-days="fri-sat">Пт — сб</dt><dd>10:00 — 01:00</dd>
+              <dt data-days="sun">Вс</dt><dd>11:00 — 23:00</dd>
+            </dl>
+          </div>
+          <div class="visit__col stack-4">
+            <p class="t-label">На месте и с собой</p>
+            <p>Любой хот-дог из меню жарим при вас, около 5 минут. С собой упакуем в бумагу и коробку.</p>
+            <a class="link" href="#menu">Посмотреть меню</a>
+          </div>
+        </div>
+        <ul class="visit__rows">
+          <li><span>Заказ на компанию</span><span data-assumed>от 10 штук, за день</span></li>
+        </ul>
+      </div>
+      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333">
+        <img src="img/bar.jpg" alt="Стойка хот-дог-бара с грилем и сосисками, вид с улицы вечером" loading="lazy" data-source="higgsfield" data-subject="бар">
+      </figure>
+    </div>
+  </section>
+
+  <!-- МЕНЮ: tall-small -->
+  <section class="section" id="menu" aria-labelledby="menu-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="menu-h">Меню и цены</h2>
+          <p>Сосиски жарим на гриле, булки поджариваем там же.</p>
+        </div>
+        <div class="menu-groups">
+          <div>
+            <p class="t-label">Хот-доги</p>
+            <ul class="rows" style="margin-top: var(--s-3)">
+              <li><span class="rows__name">Классический<small>Горчица, кетчуп, лук</small></span><span class="rows__value" data-assumed>290 ₽</span></li>
+              <li><span class="rows__name">Острый<small>Халапеньо, красный лук</small></span><span class="rows__value" data-assumed>340 ₽</span></li>
+              <li><span class="rows__name">Двойной<small>Две сосиски, сыр</small></span><span class="rows__value" data-assumed>420 ₽</span></li>
+              <li><span class="rows__name">Детский<small>Без лука и горчицы</small></span><span class="rows__value" data-assumed>220 ₽</span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="t-label">К хот-догу</p>
+            <ul class="rows" style="margin-top: var(--s-3)">
+              <li><span class="rows__name">Картофель фри<small>С морской солью</small></span><span class="rows__value" data-assumed>190 ₽</span></li>
+              <li><span class="rows__name">Соус<small>Горчица, кетчуп, чесночный</small></span><span class="rows__value" data-assumed>49 ₽</span></li>
+              <li><span class="rows__name">Морс<small>Клюква, 0,4 л</small></span><span class="rows__value" data-assumed>150 ₽</span></li>
+              <li><span class="rows__name">Лимонад<small>Апельсин, 0,4 л</small></span><span class="rows__value" data-assumed>180 ₽</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="menu-pics span-6 start-7">
+        <figure class="pl-photo" style="--pl-r: .8"><img src="img/classic.jpg" alt="Классический хот-дог в поджаренной булке с горчицей, кетчупом и жареным луком" loading="lazy" data-source="higgsfield" data-subject="хот-дог"></figure>
+        <figure class="pl-photo" style="--pl-r: 1"><img src="img/sauces.jpg" alt="Картофель фри в корзинке и три соуса: горчица, кетчуп и чесночный" loading="lazy" data-source="higgsfield" data-subject="фри и соусы"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАК ГОТОВИМ: photo-chapters (момент) — продолжает видео Hero: те же слои, теперь по шагам -->
+  <section class="section" id="how" data-moment="photo-chapters" aria-labelledby="how-h">
+    <div class="wrap mo-ph">
+      <div class="mo-ph__head"><h2 id="how-h">Как мы собираем хот-дог</h2><p>Три шага у гриля, около пяти минут от заказа до первого укуса.</p></div>
+      <ol class="mo-ph__list">
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="img/sausages.jpg" alt="Толстые сосиски шипят на гриле, на них тёмные полосы" width="1600" height="1067"></figure>
+          <h3>Сосиски на гриле</h3>
+          <p>Жарим на плоском гриле до тёмных полос и хрустящей корочки, переворачиваем вручную.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="img/buns-grill.jpg" alt="Мягкие булки поджариваются срезом вниз на гриле" width="1600" height="1062"></figure>
+          <h3>Булка там же</h3>
+          <p>Кладём булку срезом на гриль на полминуты: снаружи она остаётся мягкой, внутри появляется корочка.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="img/assembly.jpg" alt="Рука в перчатке поливает хот-дог горчицей, сверху халапеньо и красный лук" width="1600" height="1062"></figure>
+          <h3>Соусы и топпинги</h3>
+          <p>Горчица зигзагом, красный лук, халапеньо и петрушка — в том порядке, который вы скажете.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- КУХНЯ: strip из четырёх деталей -->
+  <section class="section" id="kitchen" aria-labelledby="kitchen-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="kitchen-h">Кухня за стойкой</h2>
+      </div>
+      <p class="kitchen__text">Всё, из чего собираем хот-дог, лежит у гриля на виду: булки, соусы в бутылках, нарезанные овощи и бумага для упаковки с собой.</p>
+      <div class="strip">
+        <figure><img src="img/buns.jpg" alt="Стопка мягких булок для хот-догов на деревянной доске" loading="lazy" data-source="higgsfield" data-subject="булки"></figure>
+        <figure><img src="img/bottles.jpg" alt="Бутылки с кетчупом и горчицей на стальной стойке у гриля" loading="lazy" data-source="higgsfield" data-subject="соусы"></figure>
+        <figure><img src="img/toppings.jpg" alt="Халапеньо, красный лук и петрушка в металлических контейнерах" loading="lazy" data-source="higgsfield" data-subject="топпинги"></figure>
+        <figure><img src="img/wrap.jpg" alt="Руки в перчатках заворачивают хот-дог в бумагу" loading="lazy" data-source="higgsfield" data-subject="упаковка"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- word-highlight (момент): одно утверждение -->
+  <section class="section statement" id="promise" data-moment="word-highlight" aria-label="Как мы работаем">
+    <div class="wrap">
+      <p class="t-label">Как мы работаем</p>
+      <p class="mo-wh__text">Мы не держим готовые хот-доги под лампой. Каждую сосиску кладём на гриль после заказа, булку поджариваем рядом и собираем всё <strong>при вас</strong>, пока вы выбираете соус.</p>
+    </div>
+  </section>
+
+  <!-- ЗАКАЗ: фото + форма (mailto на .example — заглушка, клиент даст свой адрес) -->
+  <section class="section" id="order" aria-labelledby="order-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div><h2 id="order-h">Хот-доги на компанию</h2><p>От 10 штук, за день до встречи. Ответим в течение часа.</p></div>
+      </div>
+      <div class="grid" style="margin-top: var(--s-7); align-items: stretch">
+        <figure class="pl-photo span-6" style="--pl-r: 1.3333; --pl-head: 160px"><img src="img/catering.jpg" alt="Большой поднос с двенадцатью хот-догами с разными начинками на длинном столе" loading="lazy" data-source="higgsfield" data-subject="заказ на компанию"></figure>
+        <form class="form order__form span-6 start-7" action="mailto:order@pyosibulka.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Ваш заказ хот-догов у нас. Ответим в течение часа." novalidate>
+          <div class="field"><label for="f-name">Имя</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden>Напишите, как к вам обращаться.</p></div>
+          <div class="field"><label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Напишите email с @, например name@mail.ru.</p></div>
+          <div class="field"><label for="f-date">Дата и время</label>
+            <input id="f-date" name="date" type="text" autocomplete="off" required aria-describedby="f-date-err">
+            <p class="field__error" id="f-date-err" hidden>Напишите день и время, к которому нужен заказ.</p></div>
+          <div class="field"><label for="f-count">Сколько хот-догов</label>
+            <input id="f-count" name="count" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="f-count-err">
+            <p class="field__error" id="f-count-err" hidden>Напишите число, от 10.</p></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Заказать хот-доги</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER.CLOSING: colour-band + close-word (название крупно) + footer-visit -->
+<footer class="footer closing footer--visit ground-brand" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Хот-доги на гриле каждый день</h2><p class="t-lead">Классический — 290 ₽, на компанию — от 10 штук.</p></div>
+        <a class="btn btn--primary" href="#order">Заказать хот-доги<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Пёс и булка</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <h3>Разделы</h3>
+          <p><a class="link" href="#menu">Меню и цены</a> &nbsp; <a class="link" href="#how">Как готовим</a> &nbsp; <a class="link" href="#kitchen">Кухня</a></p>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <h3>Часы работы</h3>
+          <dl class="hours" data-tz="Europe/Moscow" data-assumed>
+            <dt data-days="mon-thu">Пн — чт</dt><dd>10:00 — 23:00</dd>
+            <dt data-days="fri-sat">Пт — сб</dt><dd>10:00 — 01:00</dd>
+            <dt data-days="sun">Вс</dt><dd>11:00 — 23:00</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 «Пёс и булка»</span>
+        <details class="credits"><summary>Фотографии созданы в Higgsfield</summary><p>Все фотографии блюд, кухни и бара сгенерированы в Higgsfield (GPT Image 2.6) как временные, до съёмки в баре. Видео в первом экране — клиента.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Быстрые действия">
+  <a class="btn btn--primary" href="#order">Заказать хот-доги</a>
+</nav>
+
+<script>
+/* Scroll Scrub Hero: видео целиком скачивается заранее, без звука, без автозапуска; прокрутка = время видео */
+(function () {
+  const SRC = 'hot-dog.mp4';
+  const hero = document.getElementById('hero');
+  const video = document.getElementById('heroVideo');
+  const loader = document.getElementById('heroLoader');
+  const bar = document.getElementById('heroProgress');
+  video.muted = true; video.defaultMuted = true;
+
+  async function load() {
+    try {
+      const res = await fetch(SRC);
+      if (!res.ok) throw new Error(res.status);
+      const total = Number(res.headers.get('Content-Length')) || 0;
+      const reader = res.body.getReader();
+      const chunks = []; let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value); got += value.length;
+        if (total) loader.textContent = 'Загружаем видео… ' + Math.round(got / total * 100) + '%';
+      }
+      video.src = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
+    } catch (e) { video.src = SRC; }
+    video.load();
+  }
+
+  let duration = 0, target = 0, current = 0, ready = false;
+  function progress() {
+    const scrollable = hero.offsetHeight - window.innerHeight;
+    if (scrollable <= 0) return 0;
+    return Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / scrollable));
+  }
+  function onScroll() { const p = progress(); target = p * duration; bar.style.transform = 'scaleX(' + p + ')'; }
+  /* Подписи ингредиентов. x, y — точка на ингредиенте в долях кадра видео 1280x720 (кадр «разлёта», 1,6–4,4 с);
+     side — с какой стороны подпись. Видны, пока время видео между SHOW_FROM и SHOW_TO. */
+  const SHOW_FROM = 1.3, SHOW_TO = 4.8, TEXT_UNTIL = 0.9;
+  const ING = [
+    { n: 'Петрушка',         x: .356, y: .167, side: 'l' },
+    { n: 'Жареный лук',      x: .688, y: .150, side: 'r' },
+    { n: 'Помидоры',         x: .685, y: .315, side: 'r' },
+    { n: 'Красный лук',      x: .350, y: .355, side: 'l' },
+    { n: 'Горчица',          x: .656, y: .404, side: 'r' },
+    { n: 'Халапеньо',        x: .350, y: .433, side: 'l' },
+    { n: 'Кетчуп',           x: .344, y: .550, side: 'l' },
+    { n: 'Сосиска на гриле', x: .675, y: .555, side: 'r' },
+    { n: 'Булка бриошь',     x: .300, y: .820, side: 'l' },
+  ];
+  const labelsEl = document.getElementById('heroLabels');
+  const box = document.getElementById('heroBox');
+  const stage = hero.querySelector('.vhero__stage');
+  const items = ING.map((d, i) => {
+    const el = document.createElement('div');
+    el.className = 'ing';
+    el.innerHTML = '<span class="ing__line ing__line--' + d.side + '"></span><span class="ing__dot"></span><span class="ing__box">' + d.n + '</span>';
+    labelsEl.appendChild(el);
+    el.querySelectorAll('span').forEach(s => s.style.transitionDelay = (i * 0.06 + (parseFloat(getComputedStyle(s).transitionDelay) || 0)) + 's');
+    return { d, el, line: el.querySelector('.ing__line'), dot: el.querySelector('.ing__dot'), box: el.querySelector('.ing__box') };
+  });
+  function place() {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    const vw = video.videoWidth || 1280, vh = video.videoHeight || 720;
+    const s = Math.max(W / vw, H / vh), dx = (W - vw * s) / 2, dy = (H - vh * s) / 2;
+    const gap = W < 640 ? 28 : 64, edge = 12;
+    items.forEach(it => {
+      const ax = dx + it.d.x * vw * s, ay = dy + it.d.y * vh * s;
+      const bw = it.box.offsetWidth, bh = it.box.offsetHeight;
+      let bx = it.d.side === 'r' ? ax + gap : ax - gap - bw;
+      bx = Math.min(Math.max(bx, edge), W - edge - bw);
+      const inside = ax > 4 && ax < W - 4;
+      it.dot.style.display = inside ? '' : 'none';
+      it.dot.style.left = ax + 'px'; it.dot.style.top = ay + 'px';
+      const x1 = it.d.side === 'r' ? ax : bx + bw, x2 = it.d.side === 'r' ? bx : ax;
+      const len = x2 - x1;
+      it.line.style.display = inside && len > 8 ? '' : 'none';
+      it.line.style.left = x1 + 'px'; it.line.style.top = ay + 'px'; it.line.style.width = Math.max(0, len) + 'px';
+      it.box.style.left = bx + 'px'; it.box.style.top = (ay - bh / 2) + 'px';
+    });
+  }
+  let shown = null, away = null;
+  function updateLabels(t) {
+    const on = t >= SHOW_FROM && t <= SHOW_TO;
+    if (on !== shown) { shown = on; items.forEach(it => it.el.classList.toggle('is-on', on)); }
+    const a = t > TEXT_UNTIL;
+    if (a !== away) { away = a; box.classList.toggle('is-away', a); }
+  }
+
+  function tick() {
+    if (ready) {
+      const d = target - current;
+      current = Math.abs(d) < 0.001 ? target : current + d * 0.15;
+      if (!video.seeking && Math.abs(video.currentTime - current) > 0.001) video.currentTime = current;
+      updateLabels(current);
+    }
+    requestAnimationFrame(tick);
+  }
+  addEventListener('resize', place);
+  if (document.fonts) document.fonts.ready.then(place);
+  video.addEventListener('loadedmetadata', place);
+  place();
+  video.addEventListener('loadedmetadata', () => { duration = video.duration || 0; video.pause(); onScroll(); current = target; video.currentTime = current; });
+  video.addEventListener('canplaythrough', () => { ready = true; loader.classList.add('is-done'); }, { once: true });
+  video.addEventListener('play', () => video.pause());
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  load(); requestAnimationFrame(tick);
+})();
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
